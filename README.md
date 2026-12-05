@@ -43,7 +43,7 @@ This tutorial is about Setting up Development Environment for ESP-IDF in Ubuntu 
 
 📕 **YouTube Video Links**  
 
-▶️  [Tutorial] - How to Setup ESP-IDF Development Environment  - 🔗 https://youtu.be/ZZr7VN_fYNU  
+▶️  ESP-IDF-Ubuntu-VSCode-Setup  - 🔗 https://youtu.be/  
 
 -------------------------------------------------------------------------------------------------------
 📒 **Important Links**  
@@ -60,7 +60,7 @@ This tutorial is about Setting up Development Environment for ESP-IDF in Ubuntu 
 
 📜 Source Code, Circuit Diagrams and Documentation : 
 
-🌐 GitHub Repository - 🔗 https://github.com/make2explore/Tutorial-Installing-ESP-IDF-on-Ubuntu   
+🌐 GitHub Repository - 🔗 https://github.com/make2explore/ESP-IDF-Ubuntu-VSCode-Setup   
   
 🌐 Hackster Blog - 🔗 https://www.hackster.io/make2explore  
   
