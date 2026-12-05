@@ -226,27 +226,62 @@ In VS Code, open the Command Palette (`Ctrl + Shift + P`) and run:
 ESP-IDF: Open ESP-IDF Installation Manager
 ```
 
-Wait for EIM to download and launch. The first launch may take a little time.
+This launches the ESP-IDF Installation Manager (EIM) from the VS Code extension.
 
-### 6.2 Choose Easy Installation
+**First launch: missing WebKitGTK library**
 
-In the EIM window:
+On our Ubuntu 24.04 system, the first launch did not succeed. The terminal reported that the shared library `libwebkit2gtk-4.1.so.0` was missing.
 
-1. Select **New Installation**.
-2. Choose **Easy Installation**.
-3. Select the ESP-IDF version you want to install.
-4. Continue through the installation prompts.
-5. Allow EIM to download and install the framework, tools, and Python environment.
+Install the missing WebKitGTK package:
 
-For the tested setup in this tutorial, the selected version was:
-
-```text
-ESP-IDF v6.1.1
+```bash
+sudo apt update
+sudo apt install -y libwebkit2gtk-4.1-0
 ```
 
-Wait for the installation process to complete.
+After the package installation completes, run **ESP-IDF: Open ESP-IDF Installation Manager** again from the VS Code Command Palette.
 
-### 6.3 Installation paths
+**Next issue: EIM opens as a blank, white, or black window**
+
+After installing the missing package, EIM launched, but its window was blank and the interface did not render correctly.
+
+Close the blank EIM window before applying the workaround in the next subsection.
+
+### 6.2 Resolve the blank EIM window
+
+On our Ubuntu system, launching EIM with the WebKit DMA-BUF renderer disabled resolved the blank-window issue.
+
+Run this command in a terminal:
+
+```bash
+WEBKIT_DISABLE_DMABUF_RENDERER=1 ~/.espressif/eim_gui/eim
+```
+
+EIM v0.23.2 then opened with its graphical interface rendered correctly.
+
+This workaround was used after the WebKitGTK package was installed and after the normal launch from VS Code produced a blank window.
+
+### 6.3 Install ESP-IDF using Easy Installation
+
+Once the EIM interface is visible:
+
+1. Select **Start Installation**.
+2. Choose **Easy Installation**.
+3. Select **ESP-IDF v6.1.1**.
+4. Use the installation directory:
+
+   ```text
+   ~/.espressif
+   ```
+
+5. Continue with the installation. The package shown for our setup was approximately **2.40 GB**.
+6. Select **Start Installation** and wait for the process to complete.
+7. When prompted about the downloaded archive, select **Keep**.
+8. Select **Go to Dashboard**.
+
+EIM installs the ESP-IDF framework and the required tools and Python environment.
+
+### 6.4 Installation paths
 
 On the test system, the installation was located under:
 
@@ -267,7 +302,6 @@ ESP-IDF tools:
 The exact installation path can differ depending on the selected version and installation configuration.
 
 ---
-
 ## 7. Configure the ESP-IDF extension
 
 After EIM completes the installation, configure VS Code to use the installed ESP-IDF version.
@@ -567,42 +601,7 @@ sudo apt install ./code_*.deb
 
 Reopen VS Code and try **ESP-IDF: Open ESP-IDF Installation Manager** again.
 
-### Issue 2: EIM opens as a blank, white, or black window
-
-**Possible symptom**
-
-EIM starts, but its graphical interface is blank or does not render correctly.
-
-**Possible workaround**
-
-On some Ubuntu systems, the WebKitGTK renderer may have problems allocating a graphics buffer. Try launching EIM with the DMA-BUF renderer disabled:
-
-```bash
-WEBKIT_DISABLE_DMABUF_RENDERER=1 ~/.espressif/eim_gui/eim
-```
-
-This is an environment-specific workaround, not a required setting for every installation. The executable path may differ on your system.
-
-### Issue 3: Missing WebKitGTK library when launching EIM
-
-**Possible symptom**
-
-EIM fails to launch and reports a missing WebKitGTK-related shared library.
-
-**Fix used during setup**
-
-The following runtime package was installed while troubleshooting the EIM graphical interface:
-
-```bash
-sudo apt update
-sudo apt install -y libwebkit2gtk-4.1-0
-```
-
-Then retry launching EIM from VS Code.
-
-If your system reports a different missing library, investigate the exact missing dependency rather than installing unrelated packages.
-
-### Issue 4: ESP-IDF extension says no workspace folder is open
+### Issue 2: ESP-IDF extension says no workspace folder is open
 
 **Possible symptom**
 
@@ -622,7 +621,7 @@ Open your project directory or workspace folder, then run:
 ESP-IDF: Select Current ESP-IDF Version
 ```
 
-### Issue 5: No ESP-IDF installation appears in the version selector
+### Issue 3: No ESP-IDF installation appears in the version selector
 
 **Possible causes**
 
@@ -646,7 +645,7 @@ ESP-IDF: Select Current ESP-IDF Version
 
 Do not manually edit the registry unless you understand its format and have a backup.
 
-### Issue 6: ESP-IDF Doctor reports a configuration problem
+### Issue 2: ESP-IDF Doctor reports a configuration problem
 
 **Checks**
 
@@ -664,7 +663,7 @@ Do not manually edit the registry unless you understand its format and have a ba
 
 If the issue persists, review the paths and Python environment reported by Doctor.
 
-### Issue 7: `idf.py: command not found`
+### Issue 3: `idf.py: command not found`
 
 **Possible cause**
 
@@ -688,7 +687,7 @@ idf.py --version
 
 Use the activation script corresponding to the ESP-IDF version installed on your system.
 
-### Issue 8: Permission denied when accessing a serial device
+### Issue 2: Permission denied when accessing a serial device
 
 **Possible cause**
 
@@ -710,7 +709,7 @@ groups
 
 Reconnect the board and retry the flash operation.
 
-### Issue 9: Serial port is not detected
+### Issue 3: Serial port is not detected
 
 **Checks**
 
@@ -733,7 +732,7 @@ Reconnect the board and retry the flash operation.
 
 The serial device name can vary between boards and USB interfaces.
 
-### Issue 10: Flash operation fails
+### Issue 2: Flash operation fails
 
 **Checks**
 
@@ -743,7 +742,7 @@ The serial device name can vary between boards and USB interfaces.
 - Close any other application that may be using the serial port.
 - Follow the board manufacturer's instructions for entering download/bootloader mode if automatic reset does not work.
 
-### Issue 11: Build succeeds, but the onboard LED does not blink
+### Issue 3: Build succeeds, but the onboard LED does not blink
 
 **Possible causes**
 
@@ -769,7 +768,7 @@ Verify these settings:
 
 Save, build, and flash again.
 
-### Issue 12: Multiple ESP-IDF versions are installed
+### Issue 2: Multiple ESP-IDF versions are installed
 
 Use the VS Code Command Palette:
 
