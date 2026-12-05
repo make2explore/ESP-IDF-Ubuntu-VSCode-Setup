@@ -70,4 +70,4 @@ This tutorial is about Setting up Development Environment for ESP-IDF in Ubuntu 
 ------------------------------------------------------------------------------------------  
 
 This work is licensed under a
-[MITLicense](https://opensource.org/license/mit)  
+[MIT License](https://opensource.org/license/mit)  
